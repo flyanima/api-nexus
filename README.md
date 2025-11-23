@@ -54,16 +54,16 @@ docker-compose up -d
 This will start:
 - PostgreSQL database on port `5433`
 - Backend API on port `4000`
-- Frontend app on port `3000`
+- Frontend app on port `3001`
 - Adminer (database UI) on port `8080`
 
 ### 4. Access the application
-- **Frontend**: http://localhost:3000
+- **Frontend**: http://localhost:3001
 - **Backend API**: http://localhost:4000
 - **Database Admin**: http://localhost:8080
 
 ### 5. Create your first account
-1. Navigate to http://localhost:3000/register
+1. Navigate to http://localhost:3001/register
 2. Fill in your details and register
 3. Login and start managing your APIs!
 
@@ -109,7 +109,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Frontend will run on http://localhost:3000
+Frontend will run on http://localhost:3001
 
 ## 🔐 Security
 
@@ -269,8 +269,8 @@ API/
 If you get port conflicts:
 ```bash
 # Check what's using the port
-netstat -ano | findstr :3000  # Windows
-lsof -i :3000                 # Mac/Linux
+netstat -ano | findstr :3001  # Windows
+lsof -i :3001                 # Mac/Linux
 
 # Change ports in docker-compose.yml or .env files
 ```

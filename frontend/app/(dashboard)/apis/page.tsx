@@ -16,7 +16,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -84,7 +83,12 @@ export default function ApisPage() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      await api.post('/apis', values);
+      // Remove empty baseUrl to avoid validation error
+      const payload = {
+        ...values,
+        baseUrl: values.baseUrl || undefined,
+      };
+      await api.post('/apis', payload);
       setOpen(false);
       form.reset();
       fetchApis();

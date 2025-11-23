@@ -15,7 +15,7 @@ export class CreateApiRegistryDto {
   @IsOptional()
   description?: string;
 
-  @IsUrl()
+  @IsUrl({}, { message: 'Base URL must be a valid URL' })
   @IsOptional()
   baseUrl?: string;
 

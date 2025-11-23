@@ -45,7 +45,7 @@ services:
       - ./frontend:/app/frontend
       - frontend_node_modules:/app/frontend/node_modules
     ports:
-      - "3000:3000"
+      - "3001:3001"
     environment:
       # 使用 localhost:4000 而不是 backend:4000
       # 因为前端代码在浏览器中运行，浏览器需要访问宿主机的端口

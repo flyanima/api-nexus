@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum ApiStatus {
+  ACTIVE
+  DEPRECATED
+  BETA
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(VIEWER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  apis      Api[]
+}
+
+model Api {
+  id          String       @id @default(uuid())
+  name        String
+  description String?
+  baseUrl     String?
+  apiKey      String       @unique
+  status      ApiStatus    @default(ACTIVE)
+  ownerId     String
+  owner       User         @relation(fields: [ownerId], references: [id])
+  versions    ApiVersion[]
+  healthLogs  HealthCheckLog[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model ApiVersion {
+  id        String   @id @default(uuid())
+  version   String
+  spec      String   @db.Text // OpenAPI Spec JSON/YAML
+  apiId     String
+  api       Api      @relation(fields: [apiId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([apiId, version])
+}
+
+model HealthCheckLog {
+  id        String   @id @default(uuid())
+  apiId     String
+  api       Api      @relation(fields: [apiId], references: [id], onDelete: Cascade)
+  status    Int      // HTTP Status Code
+  latency   Int      // in ms
+  success   Boolean
+  createdAt DateTime @default(now())
+}

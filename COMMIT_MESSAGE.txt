@@ -1,0 +1,59 @@
+feat: add API KEY field to Create API form and database schema
+
+This commit implements comprehensive API KEY management functionality
+across the entire application stack.
+
+Frontend Changes:
+- Add API KEY input field to Create API form with Zod validation
+- Add API KEY column to statistics table view
+- Implement unified ApiKeyDisplay component with mask/unmask and copy features
+- Display API KEYs in list view, detail view, and statistics page
+- Format: first 8 chars + asterisks + last 4 chars
+- Standardize frontend port from 3001 to 3000 (Next.js default)
+
+Backend Changes:
+- Add apiKey field to CreateApiRegistryDto with class-validator validation
+- Update Prisma schema to make apiKey required and unique
+- Enable global ValidationPipe in NestJS for proper error handling
+- Validation errors now return 400 instead of 500
+
+Database Changes:
+- Add migration 20251123052040_make_apikey_required
+- Safe 4-step migration process:
+  1. Add column as nullable
+  2. Generate API keys for existing records
+  3. Make column NOT NULL
+  4. Create unique index
+- Handles existing data without data loss
+
+Configuration Changes:
+- Standardize frontend port from 3001 to 3000 across all configs
+- Update docker-compose.yml port mapping (3000:3000)
+- Update frontend package.json dev and start scripts
+- Update all .env.example files with correct port
+- Update settings page to display correct port
+
+Security Improvements:
+- Move JWT secret from hardcoded value to environment variable
+- Add .env.example files for backend, frontend, and docker-compose
+- Update .gitignore to exclude sensitive files and temporary documents
+- Document security best practices in README
+
+Documentation:
+- Comprehensive README update with setup, security, and API docs
+- Add CHANGELOG.md following Keep a Changelog format
+- Remove 60+ temporary test scripts and debug documents
+- Add environment variable documentation
+- Update all port references from 3001 to 3000
+
+BREAKING CHANGE: apiKey is now required for all APIs. Existing APIs
+will have API keys automatically generated during migration.
+
+Tested:
+- Backend validation returns 400 for missing API KEY
+- API creation succeeds with valid API KEY
+- API KEY display works across all views
+- Database migration applied successfully
+- All Docker services running normally
+- Port standardization verified across all configuration files
+
